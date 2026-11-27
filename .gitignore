@@ -1,3 +1,4 @@
 .conta-teste.txt
 backend.log
 frontend.log
+.jwt-secret.txt
