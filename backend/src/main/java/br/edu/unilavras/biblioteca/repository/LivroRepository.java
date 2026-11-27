@@ -16,16 +16,24 @@ public interface LivroRepository extends JpaRepository<Livro, Long> {
     long countByCategoriaId(Long categoriaId);
 
     /**
-     * Busca livros por texto (título ou autor) e/ou categoria.
-     * Parâmetros nulos são ignorados.
+     * Busca por texto no título ou autor. "padrao" já vem em minúsculas e com
+     * curingas (ex.: "%machado%"); "%%" retorna todos.
+     * Obs.: não usamos parâmetros nulos (":x IS NULL") porque o PostgreSQL
+     * não consegue inferir o tipo de um parâmetro nulo.
      */
     @Query("""
             SELECT l FROM Livro l JOIN FETCH l.categoria c
-            WHERE (:busca IS NULL
-                   OR LOWER(l.titulo) LIKE LOWER(CONCAT('%', :busca, '%'))
-                   OR LOWER(l.autor)  LIKE LOWER(CONCAT('%', :busca, '%')))
-              AND (:categoriaId IS NULL OR c.id = :categoriaId)
+            WHERE LOWER(l.titulo) LIKE :padrao OR LOWER(l.autor) LIKE :padrao
             ORDER BY l.titulo
             """)
-    List<Livro> buscar(@Param("busca") String busca, @Param("categoriaId") Long categoriaId);
+    List<Livro> buscarPorTexto(@Param("padrao") String padrao);
+
+    /** Mesma busca, restrita a uma categoria. */
+    @Query("""
+            SELECT l FROM Livro l JOIN FETCH l.categoria c
+            WHERE c.id = :categoriaId
+              AND (LOWER(l.titulo) LIKE :padrao OR LOWER(l.autor) LIKE :padrao)
+            ORDER BY l.titulo
+            """)
+    List<Livro> buscarPorTextoECategoria(@Param("padrao") String padrao, @Param("categoriaId") Long categoriaId);
 }

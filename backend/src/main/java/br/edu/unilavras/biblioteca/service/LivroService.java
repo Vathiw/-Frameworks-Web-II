@@ -24,8 +24,12 @@ public class LivroService {
 
     @Transactional(readOnly = true)
     public List<LivroResponse> listar(String busca, Long categoriaId) {
-        String termo = (busca == null || busca.isBlank()) ? null : busca.trim();
-        return livroRepository.buscar(termo, categoriaId).stream()
+        String termo = (busca == null) ? "" : busca.trim().toLowerCase();
+        String padrao = "%" + termo + "%";
+        var livros = (categoriaId == null)
+                ? livroRepository.buscarPorTexto(padrao)
+                : livroRepository.buscarPorTextoECategoria(padrao, categoriaId);
+        return livros.stream()
                 .map(LivroResponse::from)
                 .toList();
     }

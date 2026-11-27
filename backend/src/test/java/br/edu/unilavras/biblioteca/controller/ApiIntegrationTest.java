@@ -57,6 +57,17 @@ class ApiIntegrationTest {
                 .andReturn().getResponse().getContentAsString();
         Integer categoriaId = JsonPath.read(categorias, "$[0].id");
 
+        // 4b. Listagem sem filtro, com busca e com categoria
+        mvc.perform(get("/api/livros").header("Authorization", bearer))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(5));
+        mvc.perform(get("/api/livros").param("busca", "MACHADO").header("Authorization", bearer))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(2));
+        mvc.perform(get("/api/livros").param("categoriaId", "999").header("Authorization", bearer))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(0));
+
         // 5. CREATE
         String criado = mvc.perform(post("/api/livros").header("Authorization", bearer)
                         .contentType(MediaType.APPLICATION_JSON)
