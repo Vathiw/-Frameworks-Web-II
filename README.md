@@ -13,9 +13,12 @@ Sistema para gerenciar o acervo de uma biblioteca: cadastro, consulta, edição 
 
 | O quê | Link |
 |---|---|
-| Frontend (deploy) | _PREENCHER_ |
-| Backend / Swagger UI (deploy) | _PREENCHER_/swagger-ui.html |
+| Frontend (deploy - Vercel) | https://frameworks-web-ii.vercel.app |
+| Backend / Swagger UI (deploy - Render) | https://frameworks-web-ii.onrender.com/swagger-ui.html |
 | Vídeo de demonstração | _PREENCHER_ |
+
+> O backend está no plano gratuito do Render: após um período sem uso ele "dorme" e a primeira
+> requisição pode levar cerca de 1 minuto.
 
 ## ✅ Funcionalidades
 
